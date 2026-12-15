@@ -87,7 +87,7 @@ export function WorkExperienceSection() {
               onMouseEnter={() => setHoveredJob(job.id)}
               onMouseLeave={() => setHoveredJob(null)}
             >
-              <div className="group-hover:ring-accent ring-border/50 relative overflow-hidden rounded-md p-4 ring-1 transition-all duration-200 ring-inset before:pointer-events-none before:absolute before:inset-0 before:bg-[url('/texture-blue.svg')] before:bg-repeat before:opacity-0 before:transition-opacity before:duration-200 group-hover:before:opacity-100 dark:before:bg-[url('/texture-orange.svg')]">
+              <div className="group-hover:ring-accent ring-border/50 relative overflow-hidden rounded-md p-4 ring-1 transition-all duration-200 ring-inset before:pointer-events-none before:absolute before:inset-0 before:bg-[url(/texture-blue.svg)] before:bg-repeat before:opacity-0 before:transition-opacity before:duration-200 group-hover:before:opacity-100 dark:before:bg-[url(/texture-orange.svg)]">
                 <div className="relative flex w-full flex-row justify-between">
                   <div>
                     <h4 className="group-hover:text-accent font-normal">

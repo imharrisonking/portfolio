@@ -19,7 +19,9 @@ type WorkExperience = {
 type BlogPost = {
     title: string
     description: string
-    link: string
+    link:
+        | '/blog/multithreaded-producer-consumer-patterns'
+        | '/blog/monte-carlo-simulations-spark-rdd'
     uid: string
 }
 

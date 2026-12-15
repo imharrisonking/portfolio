@@ -1,54 +1,54 @@
 # Harrison King's Portfolio
 
-A modern portfolio website built with Next.js 15, showcasing professional work and personal projects. Features a clean, minimal design with animated components and blog support.
+A personal portfolio and blog built with TanStack Start, React, and Tailwind CSS.
+The production target is a Cloudflare Worker. The previous Next.js application
+remains in `app/` as a rollback option while the migration is verified.
 
-## Tech Stack
+## Requirements
 
-- **Framework**: Next.js 15.1.1 with App Router
-- **Frontend**: React 19, TypeScript
-- **Styling**: Tailwind CSS v4 (alpha) with PostCSS
-- **Animation**: Motion library (v11) with Motion-Primitives components
-- **Blog**: MDX support for Markdown content with syntax highlighting
-- **Theme**: Dark mode support via next-themes
-- **Icons**: Lucide React icon library
+- Node.js 24 or newer
+- npm
 
-## Key Dependencies
-
-- `next` - React framework with App Router
-- `react` & `react-dom` - React 19 for UI components  
-- `motion` - Animation library for interactive components
-- `tailwindcss` - Utility-first CSS framework
-- `@next/mdx` & `@mdx-js/react` - MDX support for blog posts
-- `next-themes` - Theme switching functionality
-- `sugar-high` - Syntax highlighting for code blocks
-- `lucide-react` - Icon library
-- `clsx` & `tailwind-merge` - Conditional styling utilities
-
-## Development
+## Develop and validate
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
-
-# Build for production
 npm run build
-
-# Start production server
-npm run start
-
-# Run linting
-npm run lint
+npm run preview
 ```
 
-## Project Structure
+The Start dev server uses port `3001` so the legacy Next.js app can run beside it
+on port `3000`.
 
-- `/app` - Next.js App Router pages and layouts
-- `/components` - Reusable UI components with animations
-- `/lib` - Utility functions and constants
-- `/hooks` - Custom React hooks
-- `/public` - Static assets and icons
+## Cloudflare Workers
 
-Content is managed through `app/data.ts` for easy customization.
+The Worker is configured in `wrangler.jsonc`. Build and deploy with:
+
+```bash
+npm run deploy
+```
+
+Generate Cloudflare runtime types after changing the Worker configuration:
+
+```bash
+npm run cf-typegen
+```
+
+`npm run build` includes the TypeScript check and prerenders the public portfolio
+and blog pages. Robots and sitemap responses, redirects, and missing routes are
+handled by Start server routes.
+
+## Next.js rollback
+
+The original Next.js App Router remains available until the Cloudflare migration
+is fully verified:
+
+```bash
+npm run next:dev
+npm run next:build
+npm run next:start
+```
+
+Blog MDX content remains under `app/blog/`; Start route definitions live under
+`src/routes/`.
