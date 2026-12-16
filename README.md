@@ -16,6 +16,7 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm run worker:preview
 ```
 
 The Start dev server uses port `3001` so the legacy Next.js app can run beside it
@@ -28,6 +29,11 @@ The Worker is configured in `wrangler.jsonc`. Build and deploy with:
 ```bash
 npm run deploy
 ```
+
+`npm run worker:preview` runs `npx wrangler preview` for a Workers Builds
+preview branch. In Workers Builds, use `npm run build` as the build command,
+`npx wrangler deploy` as the production deploy command, and
+`npx wrangler preview` as the preview command.
 
 Generate Cloudflare runtime types after changing the Worker configuration:
 

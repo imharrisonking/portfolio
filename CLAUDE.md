@@ -17,6 +17,7 @@ npm run dev          # TanStack Start at http://localhost:3001
 npm run build        # Vite build, prerender, and TypeScript check
 npm run preview      # Preview the Cloudflare Worker build
 npm run deploy       # Build and deploy with Wrangler
+npm run worker:preview # Run a Cloudflare Workers preview deployment
 npm run cf-typegen   # Regenerate Cloudflare runtime types
 npm run lint
 ```
