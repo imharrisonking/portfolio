@@ -6,7 +6,7 @@ import {
   useMotionValue,
   useSpring,
 } from 'motion/react'
-import { WORK_EXPERIENCE } from '@/app/data'
+import { WORK_EXPERIENCE } from '@/src/data'
 import {
   TypographyH2,
   TypographyMuted,

@@ -1,8 +1,7 @@
 # Harrison King's Portfolio
 
-A personal portfolio and blog built with TanStack Start, React, and Tailwind CSS.
-The production target is a Cloudflare Worker. The previous Next.js application
-remains in `app/` as a rollback option while the migration is verified.
+A personal portfolio and blog built with TanStack Start, React, and Tailwind CSS,
+deployed as a Cloudflare Worker.
 
 ## Requirements
 
@@ -19,8 +18,7 @@ npm run preview
 npm run worker:preview
 ```
 
-The Start dev server uses port `3001` so the legacy Next.js app can run beside it
-on port `3000`.
+The dev server runs on port `3001`.
 
 ## Cloudflare Workers
 
@@ -42,19 +40,8 @@ npm run cf-typegen
 ```
 
 `npm run build` includes the TypeScript check and prerenders the public portfolio
-and blog pages. Robots and sitemap responses, redirects, and missing routes are
-handled by Start server routes.
+homepage (`/`). Legacy `/blog/*` `308` redirects to `docs.harrisonk.ing`, robots
+and sitemap responses, and missing routes are handled by Start server routes.
 
-## Next.js rollback
-
-The original Next.js App Router remains available until the Cloudflare migration
-is fully verified:
-
-```bash
-npm run next:dev
-npm run next:build
-npm run next:start
-```
-
-Blog MDX content remains under `app/blog/`; Start route definitions live under
-`src/routes/`.
+Route definitions live under `src/routes/`. Writing links point to
+`https://docs.harrisonk.ing/articles/...`.

@@ -13,9 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRouteImport } from './routes/blog.distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative'
-import { Route as BlogExampleRouteImport } from './routes/blog.example'
-import { Route as BlogExampleMdxMetadataRouteImport } from './routes/blog.example-mdx-metadata'
-import { Route as BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRouteImport } from './routes/blog.exploring-the-intersection-of-design-ai-and-design-engineering'
 import { Route as BlogMonteCarloSimulationsSparkRddRouteImport } from './routes/blog.monte-carlo-simulations-spark-rdd'
 import { Route as BlogMultithreadedProducerConsumerPatternsRouteImport } from './routes/blog.multithreaded-producer-consumer-patterns'
 
@@ -42,22 +39,6 @@ const BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const BlogExampleRoute = BlogExampleRouteImport.update({
-  id: '/blog/example',
-  path: '/blog/example',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogExampleMdxMetadataRoute = BlogExampleMdxMetadataRouteImport.update({
-  id: '/blog/example-mdx-metadata',
-  path: '/blog/example-mdx-metadata',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute =
-  BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRouteImport.update({
-    id: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    path: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const BlogMonteCarloSimulationsSparkRddRoute =
   BlogMonteCarloSimulationsSparkRddRouteImport.update({
     id: '/blog/monte-carlo-simulations-spark-rdd',
@@ -76,9 +57,6 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative': typeof BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute
-  '/blog/example': typeof BlogExampleRoute
-  '/blog/example-mdx-metadata': typeof BlogExampleMdxMetadataRoute
-  '/blog/exploring-the-intersection-of-design-ai-and-design-engineering': typeof BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute
   '/blog/monte-carlo-simulations-spark-rdd': typeof BlogMonteCarloSimulationsSparkRddRoute
   '/blog/multithreaded-producer-consumer-patterns': typeof BlogMultithreadedProducerConsumerPatternsRoute
 }
@@ -87,9 +65,6 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative': typeof BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute
-  '/blog/example': typeof BlogExampleRoute
-  '/blog/example-mdx-metadata': typeof BlogExampleMdxMetadataRoute
-  '/blog/exploring-the-intersection-of-design-ai-and-design-engineering': typeof BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute
   '/blog/monte-carlo-simulations-spark-rdd': typeof BlogMonteCarloSimulationsSparkRddRoute
   '/blog/multithreaded-producer-consumer-patterns': typeof BlogMultithreadedProducerConsumerPatternsRoute
 }
@@ -99,9 +74,6 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative': typeof BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute
-  '/blog/example': typeof BlogExampleRoute
-  '/blog/example-mdx-metadata': typeof BlogExampleMdxMetadataRoute
-  '/blog/exploring-the-intersection-of-design-ai-and-design-engineering': typeof BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute
   '/blog/monte-carlo-simulations-spark-rdd': typeof BlogMonteCarloSimulationsSparkRddRoute
   '/blog/multithreaded-producer-consumer-patterns': typeof BlogMultithreadedProducerConsumerPatternsRoute
 }
@@ -112,9 +84,6 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative'
-    | '/blog/example'
-    | '/blog/example-mdx-metadata'
-    | '/blog/exploring-the-intersection-of-design-ai-and-design-engineering'
     | '/blog/monte-carlo-simulations-spark-rdd'
     | '/blog/multithreaded-producer-consumer-patterns'
   fileRoutesByTo: FileRoutesByTo
@@ -123,9 +92,6 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative'
-    | '/blog/example'
-    | '/blog/example-mdx-metadata'
-    | '/blog/exploring-the-intersection-of-design-ai-and-design-engineering'
     | '/blog/monte-carlo-simulations-spark-rdd'
     | '/blog/multithreaded-producer-consumer-patterns'
   id:
@@ -134,9 +100,6 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative'
-    | '/blog/example'
-    | '/blog/example-mdx-metadata'
-    | '/blog/exploring-the-intersection-of-design-ai-and-design-engineering'
     | '/blog/monte-carlo-simulations-spark-rdd'
     | '/blog/multithreaded-producer-consumer-patterns'
   fileRoutesById: FileRoutesById
@@ -146,9 +109,6 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute: typeof BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute
-  BlogExampleRoute: typeof BlogExampleRoute
-  BlogExampleMdxMetadataRoute: typeof BlogExampleMdxMetadataRoute
-  BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute: typeof BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute
   BlogMonteCarloSimulationsSparkRddRoute: typeof BlogMonteCarloSimulationsSparkRddRoute
   BlogMultithreadedProducerConsumerPatternsRoute: typeof BlogMultithreadedProducerConsumerPatternsRoute
 }
@@ -183,27 +143,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/example': {
-      id: '/blog/example'
-      path: '/blog/example'
-      fullPath: '/blog/example'
-      preLoaderRoute: typeof BlogExampleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/example-mdx-metadata': {
-      id: '/blog/example-mdx-metadata'
-      path: '/blog/example-mdx-metadata'
-      fullPath: '/blog/example-mdx-metadata'
-      preLoaderRoute: typeof BlogExampleMdxMetadataRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/exploring-the-intersection-of-design-ai-and-design-engineering': {
-      id: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering'
-      path: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering'
-      fullPath: '/blog/exploring-the-intersection-of-design-ai-and-design-engineering'
-      preLoaderRoute: typeof BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/monte-carlo-simulations-spark-rdd': {
       id: '/blog/monte-carlo-simulations-spark-rdd'
       path: '/blog/monte-carlo-simulations-spark-rdd'
@@ -227,10 +166,6 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute:
     BlogDistributedMonteCarloSimulationsSparkRddsOpenmpiAlternativeRoute,
-  BlogExampleRoute: BlogExampleRoute,
-  BlogExampleMdxMetadataRoute: BlogExampleMdxMetadataRoute,
-  BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute:
-    BlogExploringTheIntersectionOfDesignAiAndDesignEngineeringRoute,
   BlogMonteCarloSimulationsSparkRddRoute:
     BlogMonteCarloSimulationsSparkRddRoute,
   BlogMultithreadedProducerConsumerPatternsRoute:

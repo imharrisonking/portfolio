@@ -1,6 +1,5 @@
-import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
-import { BLOG_POSTS } from '../../app/data'
+import { BLOG_POSTS } from '../data'
 import { AnimatedBackground } from '../../components/ui/animated-background'
 import {
   TypographyH2,
@@ -15,7 +14,7 @@ const VARIANTS_SECTION = {
 export function StartBlogSection() {
   return (
     <motion.section variants={VARIANTS_SECTION} transition={{ duration: 0.3 }}>
-      <TypographyH2>Blog</TypographyH2>
+      <TypographyH2>Writing</TypographyH2>
       <div className="flex flex-col space-y-0">
         <AnimatedBackground
           enableHover
@@ -23,10 +22,10 @@ export function StartBlogSection() {
           transition={{ type: 'spring', bounce: 0, duration: 0.2 }}
         >
           {BLOG_POSTS.map((post) => (
-            <Link
+            <a
               key={post.uid}
-              className="group -mx-3 rounded-xl px-3 py-3"
-              to={post.link}
+              className="group -mx-3 block rounded-xl px-3 py-3"
+              href={post.link}
               data-id={post.uid}
             >
               <div className="flex flex-col space-y-1">
@@ -37,7 +36,7 @@ export function StartBlogSection() {
                   {post.description}
                 </TypographyMuted>
               </div>
-            </Link>
+            </a>
           ))}
         </AnimatedBackground>
       </div>

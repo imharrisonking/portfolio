@@ -1,3 +1,5 @@
+import { DOCS_URL } from '../lib/constants'
+
 type Project = {
     name: string
     description: string
@@ -19,9 +21,7 @@ type WorkExperience = {
 type BlogPost = {
     title: string
     description: string
-    link:
-        | '/blog/multithreaded-producer-consumer-patterns'
-        | '/blog/monte-carlo-simulations-spark-rdd'
+    link: string
     uid: string
 }
 
@@ -93,14 +93,14 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Multithreaded Producer-Consumer File Writing Patterns',
         description:
             'Multithreaded producer-consumer pattern for non-blocking file writes with PySpark.',
-        link: '/blog/multithreaded-producer-consumer-patterns',
+        link: `${DOCS_URL}/articles/multithreaded-producer-consumer-patterns`,
         uid: 'blog-2',
     },
     {
         title: 'Distributed Monte Carlo Simulations with Spark RDDs',
         description:
             'Using PySpark to run 10,000 parallel electricity market simulations every quarter.',
-        link: '/blog/monte-carlo-simulations-spark-rdd',
+        link: `${DOCS_URL}/articles/monte-carlo-simulations-spark-rdd`,
         uid: 'blog-1',
     },
 ]

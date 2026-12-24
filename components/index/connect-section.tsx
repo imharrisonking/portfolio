@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { Magnetic } from '@/components/ui/magnetic'
-import { EMAIL, SOCIAL_LINKS } from '@/app/data'
+import { EMAIL, SOCIAL_LINKS } from '@/src/data'
 import { TypographyH2 } from '../layout/typography'
 
 const VARIANTS_SECTION = {

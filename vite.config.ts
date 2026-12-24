@@ -1,45 +1,38 @@
-import mdx from '@mdx-js/rollup'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import viteReact from '@vitejs/plugin-react'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
-const prerenderedPaths = new Set([
-  '/',
-  '/blog/example',
-  '/blog/example-mdx-metadata',
-  '/blog/multithreaded-producer-consumer-patterns',
-  '/blog/monte-carlo-simulations-spark-rdd',
-])
+const prerenderedPaths = new Set(['/'])
 
-export default defineConfig({
-  server: {
-    port: 3001,
-    strictPort: true,
-  },
-  resolve: {
-    tsconfigPaths: true,
-  },
-  css: {
-    // Keep the existing PostCSS config available to Next.js during rollback.
-    // Start uses the Tailwind Vite plugin instead.
-    postcss: {
-      plugins: [],
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const allowedHosts = env.VITE_ALLOWED_HOSTS?.split(',')
+    .map((host) => host.trim())
+    .filter(Boolean)
+
+  return {
+    server: {
+      port: 3001,
+      strictPort: true,
+      ...(allowedHosts?.length ? { allowedHosts } : {}),
     },
-  },
-  plugins: [
-    { enforce: 'pre', ...mdx({ providerImportSource: '@mdx-js/react' }) },
-    tailwindcss(),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
-    tanstackStart({
-      prerender: {
-        enabled: true,
-        crawlLinks: true,
-        autoSubfolderIndex: false,
-        filter: ({ path }) => prerenderedPaths.has(path),
-      },
-    }),
-    viteReact(),
-  ],
+    resolve: {
+      tsconfigPaths: true,
+    },
+    plugins: [
+      tailwindcss(),
+      cloudflare({ viteEnvironment: { name: 'ssr' } }),
+      tanstackStart({
+        prerender: {
+          enabled: true,
+          crawlLinks: true,
+          autoSubfolderIndex: false,
+          filter: ({ path }) => prerenderedPaths.has(path),
+        },
+      }),
+      viteReact(),
+    ],
+  }
 })

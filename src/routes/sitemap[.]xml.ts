@@ -1,11 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { WEBSITE_URL } from '../../lib/constants'
 
-const publicPaths = [
-  '/',
-  '/blog/multithreaded-producer-consumer-patterns',
-  '/blog/monte-carlo-simulations-spark-rdd',
-]
+const publicPaths = ['/']
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

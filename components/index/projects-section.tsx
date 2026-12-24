@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { PROJECTS } from '@/app/data'
+import { PROJECTS } from '@/src/data'
 import {
   TypographyH2,
   TypographyMuted,

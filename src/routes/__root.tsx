@@ -3,11 +3,11 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { ThemeProvider } from 'next-themes'
 import * as React from 'react'
-import { Footer } from '../../app/footer'
+import { Footer } from '../components/Footer'
 import { StartHeader } from '../components/StartHeader'
 import { DefaultCatchBoundary } from '../components/DefaultCatchBoundary'
 import { NotFound } from '../components/NotFound'
-import appCss from '../../app/globals.css?url'
+import appCss from '../styles/globals.css?url'
 import fontsCss from '../styles/fonts.css?url'
 
 const description =

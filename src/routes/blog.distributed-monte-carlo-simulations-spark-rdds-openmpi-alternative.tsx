@@ -1,12 +1,15 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { DOCS_URL } from '../../lib/constants'
+
+const target = `${DOCS_URL}/articles/monte-carlo-simulations-spark-rdd`
 
 export const Route = createFileRoute(
   '/blog/distributed-monte-carlo-simulations-spark-rdds-openmpi-alternative',
 )({
-  beforeLoad: () => {
-    throw redirect({
-      to: '/blog/monte-carlo-simulations-spark-rdd',
-      statusCode: 308,
-    })
+  server: {
+    handlers: {
+      GET: () => Response.redirect(target, 308),
+      HEAD: () => Response.redirect(target, 308),
+    },
   },
 })

@@ -2,10 +2,8 @@
 
 ## Overview
 
-This is Harrison King's portfolio and blog. The production application uses
-TanStack Start, React, Tailwind CSS v4, and Cloudflare Workers. The former
-Next.js App Router remains in `app/` for rollback until the Cloudflare cutover
-is verified.
+This is Harrison King's portfolio and blog. The application uses TanStack Start,
+React, Tailwind CSS v4, and Cloudflare Workers.
 
 ## Commands
 
@@ -13,32 +11,24 @@ Use Node.js 24 or newer and npm.
 
 ```bash
 npm install
-npm run dev          # TanStack Start at http://localhost:3001
-npm run build        # Vite build, prerender, and TypeScript check
-npm run preview      # Preview the Cloudflare Worker build
-npm run deploy       # Build and deploy with Wrangler
+npm run dev            # TanStack Start at http://localhost:3001
+npm run build          # Vite build, prerender, and TypeScript check
+npm run preview        # Preview the Cloudflare Worker build
+npm run deploy         # Build and deploy with Wrangler
 npm run worker:preview # Run a Cloudflare Workers preview deployment
-npm run cf-typegen   # Regenerate Cloudflare runtime types
+npm run cf-typegen     # Regenerate Cloudflare runtime types
 npm run lint
-```
-
-Legacy Next.js commands:
-
-```bash
-npm run next:dev     # http://localhost:3000
-npm run next:build
-npm run next:start
 ```
 
 ## Structure
 
 - `src/routes/` - TanStack Start routes, SEO metadata, redirects, robots, and sitemap
-- `src/components/` - Start-specific shell and route components
-- `app/blog/` - MDX content shared with the legacy Next.js app
-- `app/globals.css` - shared Tailwind CSS
-- `components/` - portfolio sections and reusable animation components
-- `public/` - public assets
-- `vite.config.ts` - TanStack Start, Cloudflare, MDX, and Tailwind plugins
+- `src/components/` - Start-specific shell, layout, and route components
+- `src/styles/` - Tailwind CSS and font definitions
+- `src/data.ts` - Portfolio projects, work experience, writing links (`docs.harrisonk.ing`), and social links
+- `components/` - Portfolio sections and reusable animation components
+- `public/` - Public assets
+- `vite.config.ts` - TanStack Start, Cloudflare, and Tailwind plugins
 - `wrangler.jsonc` - Worker name and runtime configuration
 
 The TanStack Vite plugin generates `src/routeTree.gen.ts`; do not edit it by hand.
@@ -47,14 +37,10 @@ The TanStack Vite plugin generates `src/routeTree.gen.ts`; do not edit it by han
 
 ## Routes and SEO
 
-Keep the current portfolio and blog paths stable. The two older canonical slugs
-permanently redirect to the corresponding current blog paths. The sitemap lists
-the homepage and published blog posts; MDX example pages are intentionally
-omitted.
-
-Keep titles, descriptions, canonical URLs, robots rules, and sitemap entries in
-sync across Start routes and the legacy Next app until the rollback option is
-retired.
+Articles live on `https://docs.harrisonk.ing/articles/...` and are linked directly
+from the homepage Writing section. Legacy `/blog/*` routes permanently redirect
+(`308`) to their corresponding `docs.harrisonk.ing` URLs via Start server
+handlers. The sitemap lists the homepage (`/`).
 
 ## Cloudflare deployment
 
