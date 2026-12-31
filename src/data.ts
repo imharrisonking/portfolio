@@ -1,123 +1,199 @@
 import { DOCS_URL } from '../lib/constants'
 
-type Project = {
-    name: string
-    description: string
-    link: string
-    video: string
-    id: string
+export type SceneKind =
+  'lccc' | 'canopy' | 'rencal' | 'structa' | 'docs' | 'bath'
+
+export type BrandTint = {
+  bg: string
+  ink: string
 }
 
-type WorkExperience = {
-    company: string
-    title: string
-    start: string
-    end: string
-    link: string
-    id: string
-    image: string
+export const BRAND_TINTS = {
+  lccc: { bg: '#5fbb46', ink: '#ffffff' },
+  propagate: { bg: '#5e8e3e', ink: '#ffffff' },
+  canopy: { bg: '#00703c', ink: '#ffffff' },
+  structa: { bg: '#bd580f', ink: '#ffffff' },
+  arup: { bg: '#f03603', ink: '#ffffff' },
+  bath: { bg: '#003b73', ink: '#ffffff' },
+} as const satisfies Record<string, BrandTint>
+
+export type NavLink = {
+  label: string
+  href: string
+  external?: boolean
 }
 
-type BlogPost = {
-    title: string
-    description: string
-    link: string
-    uid: string
+export type WorkItem = {
+  id: string
+  name: string
+  href: string
+  codeHref?: string
+  dateOrLocation: string
+  subtitle: string
+  secondaryMeta?: string
+  bullets?: string[]
+  scene: SceneKind
 }
 
-type SocialLink = {
-    label: string
-    link: string
+export type PreviouslyItem = {
+  prefix: string
+  label: string
+  href: string
+  tint: BrandTint
 }
 
-export const PROJECTS: Project[] = [
-    {
-        name: 'Structa',
-        description:
-            'An AI-powered renovation planning platform using document RAG and agentic workflows.',
-        link: 'https://github.com/propagateco/structa',
-        video: 'https://res.cloudinary.com/dejm6tfy8/video/upload/f_auto:video,q_auto/propagate-demo-1080p_yzeaya',
-        id: 'project1',
-    },
-    {
-        name: 'ELFO',
-        description:
-            'Stochastic forecasting model of the hourly GB power market using distributed computing.',
-        link: 'https://www.lowcarboncontracts.uk/resources/guidance-and-publications/low-carbon-contracts-lccc-levy-forecasting-methodology/',
-        video: 'https://res.cloudinary.com/dejm6tfy8/video/upload/f_auto:video,q_auto/cik2qfu1vk50v8kfylgp',
-        id: 'project2',
-    },
+export type FooterLink = {
+  label: string
+  href: string
+  external?: boolean
+}
+
+export type BlogPost = {
+  title: string
+  description: string
+  link: string
+  uid: string
+}
+
+export const EMAIL = 'hi@harrisonk.ing'
+export const COPYRIGHT = '© 2027 Harrison King'
+
+export const SITE_TITLE = 'Harrison King'
+export const SITE_DESCRIPTION =
+  'Senior Quant Dev building European power-market stack models at LCCC. Outside work, I founded Propagate, developing ML tools and products like Canopy and Structa.'
+
+export const NAV_LINKS: NavLink[] = [
+  { label: 'Writing', href: DOCS_URL, external: true },
+  { label: 'Email', href: `mailto:${EMAIL}` },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/imharrisonking',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/imharrisonking',
+    external: true,
+  },
 ]
 
-export const WORK_EXPERIENCE: WorkExperience[] = [
-    {
-        company: 'Structa',
-        title: 'Founder',
-        start: 'Jan 2026',
-        end: 'Present',
-        link: 'https://structa.so',
-        id: 'work1',
-        image: 'https://res.cloudinary.com/dejm6tfy8/image/upload/f_auto,q_auto/gefyp7i9xvf0ngq97e70',
-    },
-    {
-        company: 'Low Carbon Contracts Company',
-        title: 'Senior Quantitative Developer',
-        start: 'Sep 2024',
-        end: 'Present',
-        link: 'https://www.lowcarboncontracts.uk',
-        id: 'work2',
-        image: 'https://res.cloudinary.com/dejm6tfy8/image/upload/f_auto,q_auto/skwox9yvnshltqgdxmf5',
-    },
-    {
-        company: 'Low Carbon Contracts Company',
-        title: 'Quantitative Developer',
-        start: 'Nov 2022',
-        end: 'Sep 2024',
-        link: 'https://www.lowcarboncontracts.uk',
-        id: 'work3',
-        image: 'https://res.cloudinary.com/dejm6tfy8/image/upload/f_auto,q_auto/skwox9yvnshltqgdxmf5',
-    },
-    {
-        company: 'Arup',
-        title: 'Consultant',
-        start: 'Sep 2021',
-        end: 'Nov 2022',
-        link: 'https://www.arup.com',
-        id: 'work4',
-        image: 'https://res.cloudinary.com/dejm6tfy8/image/upload/v1760000174/arup-logo_vtc3pr.png',
-    },
+export const WORK_ITEMS: WorkItem[] = [
+  {
+    id: 'lccc',
+    name: 'LCCC',
+    href: 'https://www.lowcarboncontracts.uk',
+    dateOrLocation: 'Nov 2022 – Present',
+    subtitle: 'Senior Quantitative Developer',
+    secondaryMeta: 'London, UK',
+    scene: 'lccc',
+  },
+  {
+    id: 'canopy',
+    name: 'Canopy',
+    href: 'https://github.com/imharrisonking/canopy',
+    codeHref: 'https://github.com/imharrisonking/canopy',
+    dateOrLocation: '2023',
+    subtitle: 'Solar PV screening & rooftop segmentation',
+    bullets: [
+      'PyTorch vision & geospatial pipelines on Modal',
+      'Property intelligence for residential energy upgrades',
+    ],
+    scene: 'canopy',
+  },
+  {
+    id: 'rencal',
+    name: 'RenCal',
+    href: 'https://docs.lowcarboncontracts.uk/',
+    codeHref: 'https://github.com/LCCC-Tech/rencal',
+    dateOrLocation: '2026',
+    subtitle: 'Open-source load-factor forecasting',
+    bullets: [
+      'LCCC’s first public Python modelling library',
+      'Built with xarray and Polars on weather grids',
+    ],
+    scene: 'rencal',
+  },
+  {
+    id: 'structa',
+    name: 'Structa',
+    href: 'https://structa.so',
+    codeHref: 'https://github.com/propagateco/structa',
+    dateOrLocation: '2025',
+    subtitle: 'Agentic AI workspace for home renovations',
+    bullets: [
+      'Multimodal document RAG and live spatial graphs',
+      'TypeScript, TanStack Start, Hono & Cloudflare',
+    ],
+    scene: 'structa',
+  },
+  {
+    id: 'docs',
+    name: 'Docs',
+    href: DOCS_URL,
+    codeHref: 'https://github.com/imharrisonking/docs',
+    dateOrLocation: '2026',
+    subtitle: 'Local-first docs & design canvas host',
+    bullets: [
+      'Hosts my writing, design systems & interactive canvases',
+      'TanStack Start, Cloudflare Workers, R2 & D1',
+    ],
+    scene: 'docs',
+  },
+  {
+    id: 'bath',
+    name: 'University of Bath',
+    href: 'https://www.bath.ac.uk',
+    dateOrLocation: 'Bath, UK',
+    subtitle: 'Civil & Architectural Engineering',
+    scene: 'bath',
+  },
+]
+
+export const PREVIOUSLY_ITEMS: PreviouslyItem[] = [
+  {
+    prefix: 'Energy Consultant at ',
+    label: 'Arup',
+    href: 'https://www.arup.com',
+    tint: BRAND_TINTS.arup,
+  },
+  {
+    prefix: 'Civil & Architectural Engineering at ',
+    label: 'Bath',
+    href: 'https://www.bath.ac.uk',
+    tint: BRAND_TINTS.bath,
+  },
+]
+
+export const FOOTER_LINKS: FooterLink[] = [
+  {
+    label: 'Source code',
+    href: 'https://github.com/imharrisonking/portfolio',
+    external: true,
+  },
+  {
+    label: 'Writing',
+    href: DOCS_URL,
+    external: true,
+  },
+  {
+    label: 'Not a human?',
+    href: '/llms.txt',
+  },
 ]
 
 export const BLOG_POSTS: BlogPost[] = [
-    {
-        title: 'Multithreaded Producer-Consumer File Writing Patterns',
-        description:
-            'Multithreaded producer-consumer pattern for non-blocking file writes with PySpark.',
-        link: `${DOCS_URL}/articles/multithreaded-producer-consumer-patterns`,
-        uid: 'blog-2',
-    },
-    {
-        title: 'Distributed Monte Carlo Simulations with Spark RDDs',
-        description:
-            'Using PySpark to run 10,000 parallel electricity market simulations every quarter.',
-        link: `${DOCS_URL}/articles/monte-carlo-simulations-spark-rdd`,
-        uid: 'blog-1',
-    },
+  {
+    title: 'Multithreaded Producer-Consumer File Writing Patterns',
+    description:
+      'Multithreaded producer-consumer pattern for non-blocking file writes with PySpark.',
+    link: `${DOCS_URL}/articles/multithreaded-producer-consumer-patterns`,
+    uid: 'blog-2',
+  },
+  {
+    title: 'Distributed Monte Carlo Simulations with Spark RDDs',
+    description:
+      'Using PySpark to run 10,000 parallel electricity market simulations every quarter.',
+    link: `${DOCS_URL}/articles/monte-carlo-simulations-spark-rdd`,
+    uid: 'blog-1',
+  },
 ]
-
-export const SOCIAL_LINKS: SocialLink[] = [
-    {
-        label: 'Github',
-        link: 'https://github.com/imharrisonking',
-    },
-    {
-        label: 'Twitter',
-        link: 'https://twitter.com/imharrisonking',
-    },
-    {
-        label: 'LinkedIn',
-        link: 'https://www.linkedin.com/in/imharrisonking',
-    },
-]
-
-export const EMAIL = 'hi@harrisonk.ing'
