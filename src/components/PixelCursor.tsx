@@ -20,7 +20,7 @@ export function PixelCursor() {
       const sy = 4 * Math.round((e.clientY - 8) / 4)
       cursor.style.transform = `translate(${sx}px, ${sy}px)`
       const el = document.elementFromPoint(e.clientX, e.clientY)
-      if (!el || el.closest('.theme-switch, .pause-btn')) {
+      if (!el || el.closest('.theme-switch')) {
         cursor.dataset.state = 'off'
       } else if (el.closest('[data-over]')) {
         cursor.dataset.state = 'over'

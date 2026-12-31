@@ -2,16 +2,12 @@ import { Link } from '@tanstack/react-router'
 import { NAV_LINKS } from '../data'
 import { RasterWordmark } from './RasterWordmark'
 
-type PortfolioHeaderProps = {
-  runnerPaused: boolean
-}
-
-export function PortfolioHeader({ runnerPaused }: PortfolioHeaderProps) {
+export function PortfolioHeader() {
   return (
     <header className="portfolio-row portfolio-mast">
       <h1 className="portfolio-name">
         <Link to="/" className="portfolio-name-link">
-          <RasterWordmark paused={runnerPaused} />
+          <RasterWordmark />
         </Link>
       </h1>
       <nav aria-label="Primary">
