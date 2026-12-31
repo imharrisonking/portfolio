@@ -200,6 +200,7 @@
 }
 
 .onebit-cursor {
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -211,6 +212,12 @@
   z-index: 50;
   visibility: hidden;
   will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .onebit-cursor {
+    display: block;
+  }
 }
 
 .onebit-cursor[data-state='on'] {
@@ -652,18 +659,35 @@
 
   .ts-thumb {
     width: 44px;
-    height: 36px;
+    height: 44px;
     transform: translateX(calc(var(--ts-idx, 0) * 46px));
   }
 
   .ts-btn {
     width: 44px;
-    height: 36px;
+    height: 44px;
   }
 
   .pause-btn {
     min-height: 44px;
     padding: 0 14px;
+  }
+}
+
+@media (pointer: coarse) {
+  .theme-switch {
+    grid-template-columns: repeat(3, 44px);
+  }
+
+  .ts-thumb {
+    width: 44px;
+    height: 44px;
+    transform: translateX(calc(var(--ts-idx, 0) * 46px));
+  }
+
+  .ts-btn {
+    width: 44px;
+    height: 44px;
   }
 }
 

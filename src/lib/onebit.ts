@@ -21,33 +21,37 @@ const ASSET_URLS: Partial<Record<SceneKind, string>> = {
 }
 
 const assetImages: Partial<Record<SceneKind, HTMLImageElement>> = {}
-const assetListeners: Partial<Record<SceneKind, Array<() => void>>> = {}
+const assetListeners: Partial<Record<SceneKind, Set<() => void>>> = {}
 
-function getAssetImg(
-  kind: SceneKind,
-  onLoad?: () => void,
-): HTMLImageElement | null {
+function subscribeAssetImg(kind: SceneKind, onLoad: () => void): () => void {
   const src = ASSET_URLS[kind]
-  if (!src || typeof Image === 'undefined') return null
+  if (!src || typeof Image === 'undefined') return () => {}
 
   let img = assetImages[kind]
   if (!img) {
     img = new Image()
     assetImages[kind] = img
-    assetListeners[kind] = []
+    assetListeners[kind] = new Set()
     img.onload = () => {
-      const cbs = assetListeners[kind] ?? []
-      assetListeners[kind] = []
-      cbs.forEach((fn) => fn())
+      const cbs = assetListeners[kind]
+      assetListeners[kind] = undefined
+      cbs?.forEach((fn) => fn())
+    }
+    img.onerror = () => {
+      assetListeners[kind]?.clear()
+      assetListeners[kind] = undefined
+      delete assetImages[kind]
     }
     img.src = src
   }
-  if (img.complete && img.naturalWidth > 0) return img
-  if (onLoad) {
-    assetListeners[kind] = assetListeners[kind] ?? []
-    assetListeners[kind].push(onLoad)
+
+  if (img.complete && img.naturalWidth > 0) return () => {}
+
+  const listeners = (assetListeners[kind] ??= new Set())
+  listeners.add(onLoad)
+  return () => {
+    assetListeners[kind]?.delete(onLoad)
   }
-  return null
 }
 
 function drawScene(
@@ -389,7 +393,7 @@ export function mountDitherCard(
 
   const ro = new ResizeObserver(resize)
   ro.observe(wrap)
-  getAssetImg(sceneKind, resize)
+  const unsubscribeAsset = subscribeAssetImg(sceneKind, resize)
   resize()
 
   const setTarget = (val: number, instant = false) => {
@@ -412,6 +416,7 @@ export function mountDitherCard(
     },
     destroy() {
       cancelAnimationFrame(raf)
+      unsubscribeAsset()
       ro.disconnect()
     },
   }

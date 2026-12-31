@@ -7,13 +7,15 @@ export function PixelCursor() {
     const cursor = cursorRef.current
     if (!cursor) return
 
-    const finePtr = matchMedia('(hover: hover) and (pointer: fine)').matches
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!finePtr || reduced) return
-
-    document.body.classList.add('has-cursor')
+    const fineQuery = matchMedia('(hover: hover) and (pointer: fine)')
+    const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)')
+    let enabled = false
 
     const onMove = (e: PointerEvent) => {
+      if (!enabled || e.pointerType !== 'mouse') {
+        cursor.dataset.state = 'off'
+        return
+      }
       const sx = 4 * Math.round((e.clientX - 8) / 4)
       const sy = 4 * Math.round((e.clientY - 8) / 4)
       cursor.style.transform = `translate(${sx}px, ${sy}px)`
@@ -33,10 +35,30 @@ export function PixelCursor() {
       cursor.dataset.state = 'off'
     }
 
-    window.addEventListener('pointermove', onMove)
-    document.addEventListener('pointerleave', onLeave)
+    const sync = () => {
+      const next = fineQuery.matches && !reducedQuery.matches
+      if (next === enabled) return
+      enabled = next
+      if (enabled) {
+        document.body.classList.add('has-cursor')
+        window.addEventListener('pointermove', onMove)
+        document.addEventListener('pointerleave', onLeave)
+      } else {
+        cursor.dataset.state = 'off'
+        document.body.classList.remove('has-cursor')
+        window.removeEventListener('pointermove', onMove)
+        document.removeEventListener('pointerleave', onLeave)
+      }
+    }
+
+    sync()
+    fineQuery.addEventListener('change', sync)
+    reducedQuery.addEventListener('change', sync)
 
     return () => {
+      fineQuery.removeEventListener('change', sync)
+      reducedQuery.removeEventListener('change', sync)
+      cursor.dataset.state = 'off'
       document.body.classList.remove('has-cursor')
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
