@@ -53,14 +53,6 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const [runnerPaused, setRunnerPaused] = React.useState(false)
-
-  React.useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setRunnerPaused(true)
-    }
-  }, [])
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -75,12 +67,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         >
           <PixelCursor />
           <main className="portfolio-home">
-            <PortfolioHeader runnerPaused={runnerPaused} />
+            <PortfolioHeader />
             {children}
-            <PortfolioFooter
-              runnerPaused={runnerPaused}
-              onToggleRunner={() => setRunnerPaused((prev) => !prev)}
-            />
+            <PortfolioFooter />
           </main>
         </ThemeProvider>
         <Scripts />

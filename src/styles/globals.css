@@ -193,8 +193,7 @@
   }
 
   body.has-cursor .theme-switch,
-  body.has-cursor .theme-switch *,
-  body.has-cursor .pause-btn {
+  body.has-cursor .theme-switch * {
     cursor: pointer;
   }
 }
@@ -509,27 +508,6 @@
   color: var(--background);
 }
 
-/* Runner pause toggle */
-.runner-ctrl {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
-}
-
-.pause-btn {
-  font: 500 11px / 1 var(--font-code-family);
-  background: var(--background);
-  color: var(--muted-foreground);
-  border: 1px solid var(--border-soft);
-  padding: 6px 10px;
-  cursor: pointer;
-}
-
-.pause-btn:hover {
-  border-color: var(--border);
-  color: var(--foreground);
-}
-
 /* ============================================================================
    TABLET / COMPACT BREAKPOINT (640px – 899px)
    ============================================================================ */
@@ -666,11 +644,6 @@
   .ts-btn {
     width: 44px;
     height: 44px;
-  }
-
-  .pause-btn {
-    min-height: 44px;
-    padding: 0 14px;
   }
 }
 

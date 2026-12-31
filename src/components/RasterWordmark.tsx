@@ -4,12 +4,10 @@ import { mountWordmark, type WordmarkController } from '../lib/onebit'
 
 type RasterWordmarkProps = {
   text?: string
-  paused: boolean
 }
 
 export function RasterWordmark({
   text = 'Harrison King',
-  paused,
 }: RasterWordmarkProps) {
   const hostRef = useRef<HTMLSpanElement | null>(null)
   const ctrlRef = useRef<WordmarkController | null>(null)
@@ -26,7 +24,6 @@ export function RasterWordmark({
       fgColor: isDark ? '#e7e5e4' : '#000000',
       bgColor: isDark ? '#161618' : '#ffffff',
       headColor: isDark ? '#f5a623' : '#2450ff',
-      initialPaused: paused,
     })
     ctrlRef.current = ctrl
 
@@ -34,13 +31,7 @@ export function RasterWordmark({
       ctrl.destroy()
       ctrlRef.current = null
     }
-    // Mount once; palette and pause updates flow through dedicated effects below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    ctrlRef.current?.setPaused(paused)
-  }, [paused])
 
   useEffect(() => {
     if (!resolvedTheme) return
