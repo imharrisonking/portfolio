@@ -16,8 +16,8 @@ const THEME_OPTIONS: ThemeOption[] = [
     label: 'Light',
     icon: (
       <svg
-        width="16"
-        height="16"
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         fill="currentColor"
         shapeRendering="crispEdges"
@@ -33,8 +33,8 @@ const THEME_OPTIONS: ThemeOption[] = [
     label: 'Dark',
     icon: (
       <svg
-        width="16"
-        height="16"
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         fill="currentColor"
         shapeRendering="crispEdges"
@@ -50,8 +50,8 @@ const THEME_OPTIONS: ThemeOption[] = [
     label: 'System',
     icon: (
       <svg
-        width="16"
-        height="16"
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         fill="currentColor"
         shapeRendering="crispEdges"
